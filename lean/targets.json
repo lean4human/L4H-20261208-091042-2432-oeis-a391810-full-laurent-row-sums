@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091042-2432-oeis-a391810-full-laurent-row-sums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, take the formal Laurent expansion at $x=0$ of the bilateral series and define the row entries by\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\nProve that the sum of the signed entries over the full row is zero for every $n\\ge 1$.\n$$\n\\sum_{k=0}^{\\left\\lfloor (n+1)/2\\right\\rfloor^2} T(n,k)=0.\n$$",
+          "title": "Hanna’s zero row-sum conjecture for OEIS A391810, Formula (2)",
+          "value": "The identity relates every signed coefficient of a nonpositive power in each row and can be obtained by evaluating its finite polynomial in the inverse variable."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，在 $x=0$ 处作双边级数的形式 Laurent 展开，并定义该行的各项。\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\n证明对每个 $n\\ge 1$，整行带符号系数之和为零。\n$$\n\\sum_{k=0}^{\\left\\lfloor (n+1)/2\\right\\rfloor^2} T(n,k)=0.\n$$",
+          "title": "OEIS A391810 公式 (2) 中 Hanna 的整行系数和为零猜想",
+          "value": "该等式联系每行中所有非正幂的带符号系数，可通过对以倒数为变量的有限多项式求值得到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A391810, revision 39 (3 February 2026), FORMULA (2). NAME and FORMULA (1) define the Laurent coefficients and the inclusive endpoint. COMMENT “Each row sum appears to equal zero” restates the conjecture.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed Formula (2). Haobo Ma and Wenlin Zhang gave a complete written proof in version 4, Lemma 1 and Corollary 5 (doi:10.5281/zenodo.23885969). The accompanying Lean proof adapts the TrureTuring contributors’ HannaLaurentRowSums.lean at 319003fd4fb142c40fd66dcc33ac1295944461b1 with a repair to its boundary inverse calculation.",
+        "revision": "213d0f0d8c60ebcd893035e8297b745fea5d0a6a",
+        "sha256": "bf80cd05ad68ca95a55f0f99195b308dbbfa8e6db4f72464c8403be7811ad2bc"
+      },
+      "state": "preparing",
+      "target_digest": "30b04769e6594a2c8694403fb4a958026a8c6ae518beb9e0860e4b2f701d2ac4"
+    }
+  }
 }
