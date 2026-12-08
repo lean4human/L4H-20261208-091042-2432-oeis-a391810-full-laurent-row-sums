@@ -24,6 +24,30 @@
           "value": "该等式联系每行中所有非正幂的带符号系数，可通过对以倒数为变量的有限多项式求值得到。"
         }
       },
+      "review": {
+        "boundary_cases": "The j=0 summand vanishes for n>=1. The j=-(n+1) summand contributes constant -1 and has no strictly negative powers. Both columns of the n=1 row (-1,1) are included.",
+        "correspondence": {
+          "conclusion": "The signed unweighted sum from k=0 through floor((n+1)/2)^2 inclusive equals zero for every n>=1.",
+          "correspondence": "HahnSeries.single j 1 supplies x^j. Integer powers use the Laurent-field inverse for negative exponents. For positive n, the family has a uniform lower support bound and finite support at each coefficient, so finsum gives the intended formal coefficient. The integer row coefficients embed faithfully in Q. Nat division computes the floor and range(bound+1) includes the final column.",
+          "definitions": "In Q((x)) at zero, each summand is x^j times (1-x^j) raised to the integer power n+j. The entry is the coefficient of x^(-k) in the bilateral sum.",
+          "hypotheses": "The sole row hypothesis is that n is a positive integer. The defining sum uses all integers j. The row uses natural columns k.",
+          "reviewer": "site-review-AZIFAU1jm-C-rGYyw9VaTVL_xijv1HgN_g5rIuKeJKQ",
+          "scope": "The A391810 row-sum comment and the A391811 comment about A391810 rows repeat Formula (2). A391810 Formulas (3) through (6), the individual-coefficient comments and the bilateral identities have distinct conclusions.",
+          "source_statement": "OEIS A391810 revision 39, FORMULA (2), read with NAME, FORMULA (1) and the comment specifying the range of k."
+        },
+        "dependencies": "Ma and Zhang version 4, Lemma 1, justifies the formal sum, integrality and the row bound. Corollary 5 gives the complete zero row sum.",
+        "domains": "Mathlib LaurentSeries Q models the field of formal Laurent series. The outer index j ranges over Z, n ranges over positive naturals and k ranges over naturals.",
+        "evidence": {
+          "audit_sha256": "df66a5086f7ec77771ab9008a1348de7434c75910d77ca5636e75c5a40cbd8a7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "79648602a1e8136be7b844356707ff620d41f45839eefaa2319267144201916b"
+        },
+        "nonvacuity": "The n=1 row contains the two nonzero coefficients -1 and 1. The proposition applies to all positive integers n.",
+        "preparer": "site-publication-213d0f0d8c60ebcd893035e8297b745fea5d0a6a",
+        "reviewer": "site-review-AZIFAU1jm-C-rGYyw9VaTVL_xijv1HgN_g5rIuKeJKQ",
+        "source_sha256": "bf80cd05ad68ca95a55f0f99195b308dbbfa8e6db4f72464c8403be7811ad2bc",
+        "target_digest": "30b04769e6594a2c8694403fb4a958026a8c6ae518beb9e0860e4b2f701d2ac4"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "213d0f0d8c60ebcd893035e8297b745fea5d0a6a",
         "sha256": "bf80cd05ad68ca95a55f0f99195b308dbbfa8e6db4f72464c8403be7811ad2bc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "30b04769e6594a2c8694403fb4a958026a8c6ae518beb9e0860e4b2f701d2ac4"
     }
   }
