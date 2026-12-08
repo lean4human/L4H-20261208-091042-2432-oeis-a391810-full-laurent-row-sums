@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j}",
+      "id": "laurent-summand",
+      "lean_fragment": "let monomial : LaurentSeries ℚ := HahnSeries.single j 1\n  monomial * (1 - monomial) ^ ((n : ℤ) + j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,k)=[x^{-k}]S_n(x).",
+      "id": "coefficient",
+      "lean_fragment": "∑ᶠ j : ℤ, (A391810.summand n j).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k=0}^{\\left\\lfloor (n+1)/2\\right\\rfloor^2} T(n,k)=0.",
+      "id": "zero-row-sum",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n    ∑ k ∈ Finset.range (((n + 1) / 2) ^ 2 + 1), A391810.entry n k = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-213d0f0d8c60ebcd893035e8297b745fea5d0a6a",
+  "reading": {
+    "en": {
+      "contribution": "Formula (2) asks for a zero unweighted sum on every positive row, including the constant coefficient and the published final column.",
+      "credit": "Paul D. Hanna proposed the conjecture. The OEIS author line is dated 21 December 2025 and the checked entry is revision 39 of 3 February 2026. Haobo Ma and Wenlin Zhang gave the later written proof in version 4, Lemma 1 and Corollary 5, DOI 10.5281/zenodo.23885969. The independently compiled Lean adaptation credits the fixed TrureTuring source and repairs its boundary inversion.",
+      "motivation": "Hanna observed cancellation among all signed coefficients of the nonpositive powers in each Laurent row of OEIS A391810.",
+      "statement": "For each positive integer $n$, take the formal Laurent expansion at $x=0$ of the bilateral series and define the row entries by\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\nProve that the sum of the signed entries over the full row is zero for every $n\\ge 1$.\n$$\n\\sum_{k=0}^{\\left\\lfloor (n+1)/2\\right\\rfloor^2} T(n,k)=0.\n$$",
+      "title": "Hanna’s zero row-sum conjecture for OEIS A391810, Formula (2)"
+    },
+    "zh": {
+      "contribution": "公式 (2) 要求每个正整数行的无权系数和等于零，求和包含常数项和原文给出的最后一列。",
+      "credit": "Paul D. Hanna 提出该猜想。OEIS 作者栏日期为 2025 年 12 月 21 日，核对原文为 2026 年 2 月 3 日的第 39 版。Haobo Ma 与 Wenlin Zhang 在第 4 版论文的引理 1 和推论 5 给出后续书面证明，DOI 10.5281/zenodo.23885969。独立编译的 Lean 解答适配固定版本的 TrureTuring 并修正边界处的求逆步骤。",
+      "motivation": "Hanna 在 OEIS A391810 中观察到，每行所有非正幂的带符号 Laurent 系数相互抵消。",
+      "statement": "对每个正整数 $n$，在 $x=0$ 处作双边级数的形式 Laurent 展开，并定义该行的各项。\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\n证明对每个 $n\\ge 1$，整行带符号系数之和为零。\n$$\n\\sum_{k=0}^{\\left\\lfloor (n+1)/2\\right\\rfloor^2} T(n,k)=0.\n$$",
+      "title": "OEIS A391810 公式 (2) 中 Hanna 的整行系数和为零猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091042-2432-oeis-a391810-full-laurent-row-sums",
+  "review_scope": {
+    "boundary_cases": "The j=0 summand vanishes for n>=1. The j=-(n+1) summand contributes constant -1 and has no strictly negative powers. Both columns of the n=1 row (-1,1) are included.",
+    "correspondence": {
+      "conclusion": "The signed unweighted sum from k=0 through floor((n+1)/2)^2 inclusive equals zero for every n>=1.",
+      "correspondence": "HahnSeries.single j 1 supplies x^j. Integer powers use the Laurent-field inverse for negative exponents. For positive n, the family has a uniform lower support bound and finite support at each coefficient, so finsum gives the intended formal coefficient. The integer row coefficients embed faithfully in Q. Nat division computes the floor and range(bound+1) includes the final column.",
+      "definitions": "In Q((x)) at zero, each summand is x^j times (1-x^j) raised to the integer power n+j. The entry is the coefficient of x^(-k) in the bilateral sum.",
+      "hypotheses": "The sole row hypothesis is that n is a positive integer. The defining sum uses all integers j. The row uses natural columns k.",
+      "reviewer": "site-review-AZIFAU1jm-C-rGYyw9VaTVL_xijv1HgN_g5rIuKeJKQ",
+      "scope": "The A391810 row-sum comment and the A391811 comment about A391810 rows repeat Formula (2). A391810 Formulas (3) through (6), the individual-coefficient comments and the bilateral identities have distinct conclusions.",
+      "source_statement": "OEIS A391810 revision 39, FORMULA (2), read with NAME, FORMULA (1) and the comment specifying the range of k."
+    },
+    "dependencies": "Ma and Zhang version 4, Lemma 1, justifies the formal sum, integrality and the row bound. Corollary 5 gives the complete zero row sum.",
+    "domains": "Mathlib LaurentSeries Q models the field of formal Laurent series. The outer index j ranges over Z, n ranges over positive naturals and k ranges over naturals.",
+    "nonvacuity": "The n=1 row contains the two nonzero coefficients -1 and 1. The proposition applies to all positive integers n.",
+    "preparer": "site-publication-213d0f0d8c60ebcd893035e8297b745fea5d0a6a",
+    "reviewer": "site-review-AZIFAU1jm-C-rGYyw9VaTVL_xijv1HgN_g5rIuKeJKQ",
+    "source_sha256": "bf80cd05ad68ca95a55f0f99195b308dbbfa8e6db4f72464c8403be7811ad2bc",
+    "target_digest": "30b04769e6594a2c8694403fb4a958026a8c6ae518beb9e0860e4b2f701d2ac4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A391810, revision 39 (3 February 2026), FORMULA (2). NAME and FORMULA (1) define the Laurent coefficients and the inclusive endpoint. COMMENT “Each row sum appears to equal zero” restates the conjecture.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed Formula (2). Haobo Ma and Wenlin Zhang gave a complete written proof in version 4, Lemma 1 and Corollary 5 (doi:10.5281/zenodo.23885969). The accompanying Lean proof adapts the TrureTuring contributors’ HannaLaurentRowSums.lean at 319003fd4fb142c40fd66dcc33ac1295944461b1 with a repair to its boundary inverse calculation.",
+    "revision": "213d0f0d8c60ebcd893035e8297b745fea5d0a6a",
+    "sha256": "bf80cd05ad68ca95a55f0f99195b308dbbfa8e6db4f72464c8403be7811ad2bc"
+  },
+  "source_digest": "bf80cd05ad68ca95a55f0f99195b308dbbfa8e6db4f72464c8403be7811ad2bc",
+  "sources": {
+    "README.md": {
+      "sha256": "bf80cd05ad68ca95a55f0f99195b308dbbfa8e6db4f72464c8403be7811ad2bc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\n\nopen scoped BigOperators\n\n/-- The summand at integer index j, as a formal Laurent series at zero. -/\nnoncomputable def A391810.summand (n : ℕ) (j : ℤ) : LaurentSeries ℚ :=\n  let monomial : LaurentSeries ℚ := HahnSeries.single j 1\n  monomial * (1 - monomial) ^ ((n : ℤ) + j)\n\n/-- The coefficient of x^(-k) in the bilateral sum, taken coefficientwise. -/\nnoncomputable def A391810.entry (n k : ℕ) : ℚ :=\n  ∑ᶠ j : ℤ, (A391810.summand n j).coeff (-(k : ℤ))\n\n/-- Formula (2) of OEIS A391810, with both endpoints included. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    ∑ k ∈ Finset.range (((n + 1) / 2) ^ 2 + 1), A391810.entry n k = 0\n",
+    "state": "preparing",
+    "target_digest": "30b04769e6594a2c8694403fb4a958026a8c6ae518beb9e0860e4b2f701d2ac4"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The j=0 term vanishes, and at j=-(n+1) the exponent is -1.",
+      "clause": "laurent-summand",
+      "conclusion": "The summand agrees with the NAME and Formula (1).",
+      "definitions": "The Hahn monomial is x^j and the exponent n+j is an integer.",
+      "dependencies": "Mathlib LaurentSeries supplies the formal field operations.",
+      "hypotheses": "The row index n is a positive natural number, so the zero-index summand is zero raised to a positive integer power.",
+      "nonvacuity": "For n=1 and j=-1 the exponent is zero and the term is x^(-1).",
+      "quantifiers": "The outer series runs over all integers j in every row n.",
+      "scope_and_credit": "Hanna defined the bilateral Laurent series expanded at zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the boundary term j=-(n+1) supplies the constant coefficient -1.",
+      "clause": "coefficient",
+      "conclusion": "Each coefficient is a finite sum and the Laurent series has support bounded below.",
+      "definitions": "The signed coefficient sits at the integer exponent -k. Finsum sums the coefficients over the outer integer index.",
+      "dependencies": "Ma and Zhang version 4, Lemma 1, proves the integer coefficient bridge and support bound. The compiling adaptation verifies the corresponding Hahn family and coefficient bridge.",
+      "hypotheses": "For j>0 the least exponent is j. For j=-h<0 it is h(h-n-1). The least exponents are bounded below and tend to positive infinity in both tails.",
+      "nonvacuity": "The n=1 coefficient for k=1 is 1. The coefficients are signed integers within Q.",
+      "quantifiers": "For each positive row the coefficient definition applies to every natural k.",
+      "scope_and_credit": "Hanna's coefficient definition is shared by the adjacent A391810 formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 or n=2 the bound is one, so both k=0 and k=1 are included.",
+      "clause": "zero-row-sum",
+      "conclusion": "The signed entries over the full row sum to zero.",
+      "definitions": "Natural division by two computes the floor, and Finset.range of the squared bound plus one includes both endpoints.",
+      "dependencies": "Formula (1) and the source range comment fix the endpoint. Ma and Zhang version 4, Corollary 5, evaluates the finite polynomial at 1 after Lemma 1.",
+      "hypotheses": "The case n=0 is outside Formula (2). The same endpoint formula applies to both parities.",
+      "nonvacuity": "The two nonzero coefficients in the first row cancel.",
+      "quantifiers": "Every positive integer n is included.",
+      "scope_and_credit": "Hanna proposed Formula (2). Ma and Zhang gave the later full written proof. The A391811 row-sum comment repeats the assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "79648602a1e8136be7b844356707ff620d41f45839eefaa2319267144201916b",
+  "repository": "lean4human/L4H-20261208-091042-2432-oeis-a391810-full-laurent-row-sums",
+  "reviewer_operation": "site-review-AZIFAU1jm-C-rGYyw9VaTVL_xijv1HgN_g5rIuKeJKQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The checked revision 39 NAME and Formula (1) determine the bilateral coefficient construction. Formula (2) supplies its positive domain and exact inclusive endpoint. The frozen Lean definitions preserve the signed coefficient, integer exponent, all outer indices and the first and last columns. The Laurent-order bounds justify the coefficientwise sum, and the integer polynomial bridge verifies that the Q representation preserves the signed entries. The English and Chinese publication fields preserve the same formula and bounds. The source attributes the original conjecture to Hanna and the later written answer to Ma and Zhang.",
+  "source_digest": "bf80cd05ad68ca95a55f0f99195b308dbbfa8e6db4f72464c8403be7811ad2bc",
+  "target_id": "proposition"
+}
